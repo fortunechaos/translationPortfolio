@@ -218,6 +218,8 @@ async function deploy(){
   buttonControl = false;
   removeElements();
 
+  createCanvas(canvasWidth, canvasHeight);
+
   princessHarp = await loadSound('https://raw.githubusercontent.com/fortunechaos/translationPortfolio/main/map/sounds/princessHarp.mp3');
   cards = await loadSound('https://raw.githubusercontent.com/fortunechaos/translationPortfolio/main/map/sounds/shuffleCards.mp3');
   Aurora = new Identity(35, 40, "Princess", "Magician", 'LightSteelBlue', princessHarp, cards);
@@ -292,7 +294,6 @@ async function deploy(){
 
   System = [Adrian, Masha, Fira, Marius, Collie, Dawn, Jasper, Eli, song, Rowan, Vanny, Simon, Darling, Aurora, Evren, Tilly, Beep, Stephen];
   
-  createCanvas(canvasWidth, canvasHeight);
   background('white');
   textFont('Verdana');
   textSize(30);
