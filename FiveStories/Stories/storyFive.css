@@ -4,7 +4,7 @@ html, body {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   background-color: darksalmon;
 }
-h1 {
+#Warning {
     font-size: xx-large;
     color: yellow;
     text-align: center;

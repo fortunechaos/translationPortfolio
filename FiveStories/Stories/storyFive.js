@@ -1,16 +1,19 @@
 //currently not working, I have to brush up on my basic javascript
-
-let warning = document.getElementById("Warning");
-let color1 = 'yellow';
-let color2 = 'red';
+let warning = document.getElementById('Warning');
+let colorCounter = 1;
 
 function flashing(){
-    if (warning.style.color == color1){
-        warning.style.color(color2);
+    //console.log("Ran Function");
+    if (colorCounter == 1){
+        warning.style.color = 'red';
+        colorCounter = 2;
+        console.log("Red");
     }
     else {
-        warning.style.color(color1);
+        warning.style.color = 'yellow';
+        colorCounter = 1;
+        console.log("Yellow");
     }
 }
 
-warning.flashing;
+setInterval(flashing, 600);
