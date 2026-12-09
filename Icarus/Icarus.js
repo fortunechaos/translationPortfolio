@@ -3,37 +3,55 @@ new p5();
 let canvasWidth = windowWidth/2;
 let canvasHeight;
 
+let canvasSide = document.getElementById('painting');
+let titleAndStuff = document.getElementById('paratext');
+let stanzaOne = document.getElementById('stanza1');
+let stanzaTwo = document.getElementById('stanza2');
+let stanzaThree = document.getElementById('stanza3');
+let easel;
+
 let title = "Landscape with the Fall of Icarus";
+let titleElement;
 let titleGate = false;
 
 let epigrapgh = "About suffering they were never wrong,\nThe Old Masters: how well they understood\n— W. H. Auden, “Musée des Beaux Arts”"
+let epigraphElement;
 let epigraphGate = false;
 
 let line1 = "Did anyone hear the splash?";
+let line1Element;
 let line1Gate = false;
 
 let line2 = "Were you that far out at sea, Icarus?";
+let line2Element;
 let line2Gate = false;
 
 let line3 = "Did you soar or plummet to reach the setting sun?";
+let line3Element;
 let line3Gate = false;
 
 let line4 = "Your father, did he try to swoop and catch you";
+let line4Element;
 let line4Gate = false;
 
 let line5 = "Only to falter when the waves threatened his own flight,";
+let line5Element;
 let line5Gate = false;
 
 let line6 = "Or was he absent entirely, from the scene?";
+let line6Element;
 let line6Gate = false;
 
 let line7 = "The birds, circling in the wind, perhaps felt pity";
+let line7Element;
 let line7Gate = false;
 
 let line8 = "As you sunk in the shadows of the cliff-side";
+let line8Element;
 let line8Gate = false;
 
 let line9 = "But only Helios followed you down into the water.";
+let line9Element;
 let line9Gate = false;
 
 let painting;
@@ -61,54 +79,54 @@ function checkPixelPercentage() {
 
 function gatedPrinting() {
     if (percentBlack >= 1 & titleGate == false){
-        createP(title);
+        titleElement = createP(title).parent(titleAndStuff).id("title");
         titleGate = true;
     }
     if (percentBlack >= 10 & epigraphGate == false){
-        createP(epigrapgh);
+        epigraphElement = createP(epigrapgh).parent(titleAndStuff).id("epigraph");
         epigraphGate = true;
     }
     if (percentBlack >= 20 & line1Gate == false){
-        createP(line1);
+        line1Element = createP(line1).parent(stanzaOne).class("line");
         line1Gate = true;
     }
     if (percentBlack >= 30 & line2Gate == false){
-        createP(line2);
+        line2Element = createP(line2).parent(stanzaOne).class("line");
         line2Gate = true;
     }
     if (percentBlack >= 40 & line3Gate == false){
-        createP(line3);
+        line3Element = createP(line3).parent(stanzaOne).class("line");
         line3Gate = true;
     }
     if (percentBlack >= 50 & line4Gate == false){
-        createP(line4);
+        line4Element = createP(line4).parent(stanzaTwo).class("line");
         line4Gate = true;
     }
     if (percentBlack >= 60 & line5Gate == false){
-        createP(line5);
+        line5Element = createP(line5).parent(stanzaTwo).class("line");
         line5Gate = true;
     }
     if (percentBlack >= 70 & line6Gate == false){
-        createP(line6);
+        line6Element = createP(line6).parent(stanzaTwo).class("line");
         line6Gate = true;
     }
     if (percentBlack >= 80 & line7Gate == false){
-        createP(line7);
+        line7Element = createP(line7).parent(stanzaThree).class("line");
         line7Gate = true;
     }
     if (percentBlack >= 90 & line8Gate == false){
-        createP(line8);
+        line8Element = createP(line8).parent(stanzaThree).class("line");
         line8Gate = true;
     }
     if (percentBlack >= 100 & line9Gate == false){
-        createP(line9);
+        line9Element = createP(line9).parent(stanzaThree).class("line");
         line9Gate = true;
     }
 }
 
 async function setup(){
     painting = await loadImage('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Pieter_Bruegel_the_Elder_-_Landscape_with_the_Fall_of_Icarus_-_Brussels%2C_Royal_Museums_of_Fine_Arts_of_Belgium_-_Google_Arts_%26_Culture.jpg/1280px-Pieter_Bruegel_the_Elder_-_Landscape_with_the_Fall_of_Icarus_-_Brussels%2C_Royal_Museums_of_Fine_Arts_of_Belgium_-_Google_Arts_%26_Culture.jpg?');
-    createCanvas(canvasWidth, canvasHeight);
+    easel = createCanvas(canvasWidth, canvasHeight).parent(canvasSide);
     image(painting, 0, 0, paintingWidthSized, paintingHeightSized);
 }
 

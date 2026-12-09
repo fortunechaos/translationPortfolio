@@ -6,3 +6,26 @@ html, body {
 canvas {
   display: block;
 }
+.column {
+  float: left;
+  width: 50%;
+}
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+#title {
+  margin-left: 10%;
+  font-size: larger;
+}
+#epigraph {
+  margin-left: 20%;
+  font-size: smaller;
+  font-style: italic;
+}
+.line {
+  margin-left: 10%;
+  font-size: medium;
+}
