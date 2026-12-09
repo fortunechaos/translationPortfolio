@@ -10,6 +10,10 @@ let stanzaTwo = document.getElementById('stanza2');
 let stanzaThree = document.getElementById('stanza3');
 let easel;
 
+let instruction;
+let instructionText = "Click and drag on the painting.";
+let instructionGate = false;
+
 let title = "Landscape with the Fall of Icarus";
 let titleElement;
 let titleGate = false;
@@ -63,7 +67,7 @@ canvasHeight = paintingHeightSized;
 
 let totalPixels;
 let blackPixels;
-let percentBlack;
+let percentBlack = 0;
 
 function checkPixelPercentage() {
     loadPixels();
@@ -78,6 +82,10 @@ function checkPixelPercentage() {
 }
 
 function gatedPrinting() {
+    if (frameCount >= 3600 & percentBlack < 1 & instructionGate == false){
+        instruction = createP(instructionText).parent(canvasSide);
+        instructionGate = true;
+    }
     if (percentBlack >= 1 & titleGate == false){
         titleElement = createP(title).parent(titleAndStuff).id("title");
         titleGate = true;
@@ -135,6 +143,9 @@ function draw(){
         fill('black');
         circle(mouseX, mouseY, 100);
     }
-    checkPixelPercentage();
-    gatedPrinting();
+    if (frameCount%30 == 0){
+        checkPixelPercentage();
+        gatedPrinting();
+    }
+    
 }
