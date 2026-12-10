@@ -126,7 +126,7 @@ function gatedPrinting() {
         line8Element = createP(line8).parent(stanzaThree).class("line");
         line8Gate = true;
     }
-    if (percentBlack >= 100 & line9Gate == false){
+    if (percentBlack >= 99 & line9Gate == false){
         line9Element = createP(line9).parent(stanzaThree).class("line");
         line9Gate = true;
     }
