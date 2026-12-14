@@ -3,6 +3,7 @@ html, body {
   padding: 0;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
-canvas {
-  display: block;
+p {
+    color: blue;
+    text-decoration: underline;
 }

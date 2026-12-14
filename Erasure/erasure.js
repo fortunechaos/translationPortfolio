@@ -1,6 +1,6 @@
 new p5();
 
-let poem = "I have yet to learn\nTo live in my own body\nTo set the table precisely\nFor the world to eat me alive\n\nSpeak over me, please\nSo I don't have to hear my own voice\nI'll wait\n\nI want to read the repair manual\n Lungs, heart, brain, stomach, liver\nDo you know how often\nYou're supposed to vacuum yourself out?\n\nExhale till you're desperate\nSeeing stars\nMaybe if I throw it all out I'll be who people think I am\nHollow\nA vessel for privilege and prosperity";
+let poem = "I have yet to learn\nTo live in my own body\nTo set the table precisely\nFor the world to eat me alive\n\nSpeak over me, please\nSo I don't have to hear my own voice\nI'll wait\n\nI want to read the repair manual\n Lungs, heart, brain, stomach, liver\nDo you know how often\nYou're supposed to vacuum yourself out?\n\nExhale till you're desperate\nSeeing stars\nMaybe if I throw it all out I'll be who people think I am\nA vessel for privilege and prosperity\nHollow";
 
 let screenWidth = 700;
 let screenHeight;

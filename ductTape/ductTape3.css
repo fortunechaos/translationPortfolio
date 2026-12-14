@@ -1,0 +1,29 @@
+.phone {
+  max-width: 300px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  display: table;
+  margin: auto;
+}
+p {
+    float: right;
+    color: #FFFFFF;
+    margin: 0 0 0.5em;
+    border-radius: 1em;
+    padding: 0.5em 1em;
+    background: #1289fe;
+     max-width: 75%;
+    clear: both;
+    position: relative;
+}
+button{
+    float: left;
+    color: #FFFFFF;
+    margin: 0 0 0.5em;
+    padding: 0.5em 1em;
+    background: gray;
+     max-width: 75%;
+    clear: both;
+    position: relative;
+    cursor: text;
+    border-radius: 1em;
+}

@@ -1,7 +1,8 @@
 new p5();
 
-let canvasWidth = 500;
-let canvasHeight = 500;
+let sandbox;
+let canvasWidth = windowWidth;
+let canvasHeight = windowHeight;
 let titleBounds;
 
 let progressCount = 3;
@@ -84,7 +85,7 @@ let book;
 
 let startButton;
 let buttonControl = true;
-
+let startSensing = false;
 
 class Identity {
   constructor(x, y, aspect1, aspect2, shade, sound1, sound2){
@@ -112,6 +113,12 @@ class Identity {
     text(this.aspect1, this.xCanvas, this.yCanvas);
     this.bounds = textBounds(this.aspect1, this.xCanvas, this.yCanvas);
     this.projected = true;
+  }
+
+  sensor(){
+    if(mouseX > this.bounds.x & mouseX < this.bounds.x + this.bounds.w & mouseY > this.bounds.y & mouseY < this.bounds.y + this.bounds.h){
+      return true;
+    }
   }
 
   cycle(){
@@ -214,11 +221,17 @@ class Identity {
   }
 }
 
+function checkTitle() {
+  if (mouseX > titleBounds.x & mouseX < titleBounds.x + titleBounds.w & mouseY > titleBounds.y & mouseY < titleBounds.y + titleBounds.h){
+    return true;
+  }
+}
+
 async function deploy(){
   buttonControl = false;
   removeElements();
 
-  createCanvas(canvasWidth, canvasHeight);
+  sandbox = createCanvas(canvasWidth, canvasHeight).id('CanvasRef');
 
   princessHarp = await loadSound('https://raw.githubusercontent.com/fortunechaos/translationPortfolio/main/map/sounds/princessHarp.mp3');
   cards = await loadSound('https://raw.githubusercontent.com/fortunechaos/translationPortfolio/main/map/sounds/shuffleCards.mp3');
@@ -294,6 +307,8 @@ async function deploy(){
 
   System = [Adrian, Masha, Fira, Marius, Collie, Dawn, Jasper, Eli, song, Rowan, Vanny, Simon, Darling, Aurora, Evren, Tilly, Beep, Stephen];
   
+  loop();
+  startSensing = true;
   background('white');
   textFont('Verdana');
   textSize(30);
@@ -307,6 +322,7 @@ async function deploy(){
 }
 
 function setup(){
+  noLoop();
   startButton = createButton("Start");
   startButton.mouseClicked(deploy);
 }
@@ -314,6 +330,7 @@ function setup(){
 function mouseClicked(){
   if (buttonControl == false & System !== undefined){
     trigger = false;
+    console.log(Adrian.sensor());
     for (let i = 0; i < 18; i = i + 1){
       System[i].cycle();
     }
@@ -329,6 +346,16 @@ function mouseClicked(){
       if (progressCount == 18){
         progressComplete = true;
       }
+    }
+  }
+}
+
+function draw(){
+  if (startSensing == true){
+    if(Adrian.sensor() == true || Masha.sensor() == true || Fira.sensor() == true || Marius.sensor() == true || Collie.sensor() == true || Dawn.sensor() == true || Jasper.sensor() == true || Eli.sensor() == true || song.sensor() == true || Rowan.sensor() == true || Vanny.sensor() == true || Simon.sensor() == true || Darling.sensor() == true || Evren.sensor() == true || Aurora.sensor() == true || Tilly.sensor() == true || Beep.sensor() == true || Stephen.sensor() == true || checkTitle() == true){
+      document.getElementById('CanvasRef').style.cursor = 'pointer';
+    } else {
+      document.getElementById('CanvasRef').style.cursor = 'auto';
     }
   }
 }

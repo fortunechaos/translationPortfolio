@@ -1,6 +1,6 @@
 new p5();
 
-let story = "While wandering around the parking lot trying to figure out where my new car was parked a woman stopped me and asked if I knew anything about landline phones. I said not really but that I'd had one growing up. She told me her troubles, there was a storm coming and an electrical box was unlocked and she couldn't get in touch with Verizon to get it fixed before an upcoming storm. I suggested duct tape and she thanked me profusely."
+let story = "While wandering around the parking lot trying to figure out where my new car was parked a woman stopped me and asked if I knew anything about landline phones. It was a damp gray day out and I didn't want to spend much more time in the drizzle but I answered anyways. Not really but I had one growing up. She seemed like she was going to move on but she was anxious so I pressed to hear more. She told me her troubles, there was a storm coming and an electrical box was unlocked and she couldn't get in touch with Verizon to get it fixed before the rain started in earnest. I suggested the simplest solution I could think of, duct tape."
 
 let storyInCharacters = [];
 
