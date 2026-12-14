@@ -325,6 +325,8 @@ function setup(){
   noLoop();
   startButton = createButton("Start");
   startButton.mouseClicked(deploy);
+
+  createP("Hold tight, it takes a moment to load.")
 }
 
 function mouseClicked(){
